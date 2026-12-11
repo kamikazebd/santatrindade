@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="G3TREIS Username Scanner — gerador e organizador de usernames curtos.">
+  <title>G3TREIS — Username Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="G3TREIS início">
+      <span class="brand-mark">G</span>
+      <span>G3TREIS<span class="brand-sub">USERNAME SCANNER</span></span>
+    </a>
+    <span class="local-tag"><i></i> PAINEL LOCAL</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">IDENTITY / DISCOVERY TOOL</div>
+      <h1>Encontre seu próximo<br><span>username.</span></h1>
+      <p>Gere, organize e salve combinações curtas em um só lugar.</p>
+    </section>
+
+    <section class="generator panel">
+      <div class="section-head">
+        <div><span class="step">01</span><h2>Gerador</h2></div>
+        <span class="muted">CRIE NOVAS COMBINAÇÕES</span>
+      </div>
+      <div class="controls">
+        <label class="field">COMPRIMENTO
+          <select id="length">
+            <option value="3">3 caracteres</option>
+            <option value="4" selected>4 caracteres</option>
+            <option value="5">5 caracteres</option>
+            <option value="any">Misto (3–5)</option>
+          </select>
+        </label>
+        <label class="field">ESTILO
+          <select id="style">
+            <option value="all">Todos os tipos</option>
+            <option value="letters">Apenas letras</option>
+            <option value="alnum">Letras + números</option>
+            <option value="clean">Visual limpo</option>
+            <option value="cyber">Web / cyber</option>
+          </select>
+        </label>
+        <label class="field">QUANTIDADE
+          <select id="quantity">
+            <option>20</option><option selected>40</option><option>80</option><option>120</option>
+          </select>
+        </label>
+        <button id="generate" class="primary-btn">GERAR <span>↗</span></button>
+      </div>
+      <div class="notice"><span class="notice-icon">i</span> A disponibilidade não é consultada automaticamente. Use o painel para organizar e marcar os resultados após verificar no Discord.</div>
+    </section>
+
+    <section class="results panel">
+      <div class="section-head results-head">
+        <div><span class="step">02</span><h2>Resultados <span id="resultCount" class="count">0</span></h2></div>
+        <button id="export" class="ghost-btn">↓ EXPORTAR CSV</button>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Buscar username..." autocomplete="off"></div>
+        <select id="filter" aria-label="Filtrar resultados">
+          <option value="all">Todos</option>
+          <option value="unchecked">Não verificados</option>
+          <option value="available">Disponíveis</option>
+          <option value="taken">Indisponíveis</option>
+          <option value="favorites">Favoritos</option>
+        </select>
+        <select id="sort" aria-label="Ordenar resultados">
+          <option value="new">Mais recentes</option>
+          <option value="az">A–Z</option>
+          <option value="short">Menor primeiro</option>
+        </select>
+      </div>
+      <div id="empty" class="empty">
+        <div class="empty-symbol">⌘</div>
+        <strong>Nenhum username por aqui.</strong>
+        <span>Gere combinações para começar sua busca.</span>
+      </div>
+      <div id="list" class="username-list"></div>
+      <div class="list-foot"><span id="shown">0 ITENS</span><button id="clear" class="text-btn">LIMPAR PAINEL</button></div>
+    </section>
+
+    <footer><span>G3TREIS <b>•</b> USERNAME SCANNER</span><span>FEITO PARA ORGANIZAR. NÃO PARA CONSULTA AUTOMÁTICA.</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
